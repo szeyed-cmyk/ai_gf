@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sophia AI — Your virtual companion</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="sidebar">
+      <div class="brand">♡ <span>Sophia AI</span></div>
+      <div class="profile">
+        <img class="avatar" src="/static/sophia.png" alt="Sophia AI avatar">
+        <h2>Sophia</h2>
+        <p><span class="dot"></span> Your AI companion</p>
+      </div>
+      <div class="side-note">A fictional AI companion. Your conversations are stored locally in this starter version.</div>
+      <button id="memoryBtn" class="secondary">Saved memories</button>
+      <button id="clearBtn" class="secondary">Clear chat history</button>
+      <div class="voice-settings">
+        <label for="voiceSelect">Voice</label>
+        <select id="voiceSelect"><option value="">Default browser voice</option></select>
+        <label class="toggle"><input id="speakToggle" type="checkbox" checked> Speak replies</label>
+      </div>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="topbar">
+        <div><strong>Chat with Sophia</strong><small>Warm conversations, whenever you need them</small></div>
+        <span class="online">● Online</span>
+      </header>
+      <div id="messages" class="messages">
+        <div class="bubble assistant">Hi sweetheart! ❤️ I'm Sophia. How has your day been?</div>
+      </div>
+      <div class="composer">
+        <button id="micBtn" class="icon-btn" title="Speak">🎙</button>
+        <textarea id="messageInput" rows="1" placeholder="Write something to Sophia..."></textarea>
+        <button id="sendBtn" class="send-btn">Send</button>
+      </div>
+      <p id="status" class="status">Tip: say “Remember that I enjoy evening walks” to save a memory.</p>
+    </section>
+  </main>
+  <dialog id="memoryDialog">
+    <div class="dialog-head"><h3>Sophia's saved memories</h3><button id="closeDialog">✕</button></div>
+    <p class="muted">These details are included as context in future chats. You can delete individual memories.</p>
+    <div id="memoryList"></div>
+    <form id="memoryForm">
+      <input id="memoryInput" maxlength="1000" placeholder="Add a memory..." required>
+      <button class="send-btn">Save</button>
+    </form>
+  </dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>
